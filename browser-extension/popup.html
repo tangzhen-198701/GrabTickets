@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>候车笺 · 购票助手</title>
+  <link rel="stylesheet" href="ui.css">
+  <script src="popup.js" type="module"></script>
+</head>
+<body class="popup">
+<header><img src="mark.svg" width="26" alt=""><b>候车笺</b><small id="version"></small><button class="link" id="settings">通知设置 <span>›</span></button></header>
+<div class="cover"><h1 id="title">正在检查</h1><p id="subtitle">铁路 12306 · 购票助手</p></div>
+<main>
+  <section class="card">
+    <div id="route" hidden><strong id="trip"></strong><small id="date"></small></div>
+    <p id="note">正在连接当前标签页…</p>
+    <p id="previous-trip" role="status" class="caution" hidden></p>
+    <div id="editor" hidden>
+      <div class="tabs" id="modes" role="group" aria-label="任务模式">
+        <button id="mode-preview" aria-pressed="true">试运行（不提交）</button>
+        <button id="mode-auto" aria-pressed="false">正式购票（会提交）</button>
+      </div>
+      <label class="entry"><b>乘车人</b><input id="passengers" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="官网已添加的成人姓名，逗号分隔"></label>
+      <div class="entry"><label for="trains"><b>车次</b></label><input id="trains" type="text" maxlength="100" autocomplete="off" spellcheck="false" placeholder="多个用逗号分隔"><button class="soft" id="choose-trains" aria-haspopup="dialog">多选车次</button></div>
+      <div id="route-exceptions" class="caution" hidden></div>
+      <div class="row seat-header"><b id="seat-title">席别</b><small id="seat-hint">按点击顺序优先，重选可调整</small></div>
+      <div id="seats" role="group" aria-labelledby="seat-title" aria-describedby="seat-hint"></div>
+    </div>
+    <div id="progress" hidden>
+      <div class="row"><b id="count"></b><span id="clock"></span></div>
+      <div id="summary"></div>
+    </div>
+    <p id="warning" class="caution" role="status" hidden></p>
+    <div class="line"><div><strong>手机提醒</strong><small id="provider"></small></div><button id="bind" class="soft">设置</button></div>
+    <div id="result" hidden></div>
+  </section>
+  <label id="agreement" hidden><input id="checked" type="checkbox" autocomplete="off"><span id="consent"></span></label>
+  <div class="actions">
+    <button class="primary" id="sync-login" hidden>同步登录状态</button>
+    <button class="secondary" id="go-login" hidden>去官网登录 ↗</button>
+    <button class="primary" id="start" hidden disabled>试运行（不提交）</button>
+    <button class="secondary" id="follow" hidden>仅接收当前页提醒</button>
+    <button class="primary" id="retry" hidden>重新填写</button>
+    <button class="primary" id="open" hidden>打开 12306 查票页 ↗</button>
+    <button class="primary" id="focus" hidden>返回任务页面 ↗</button>
+    <button class="secondary" id="stop" hidden>停止任务</button>
+  </div>
+  <p id="feedback" role="status"></p>
+  <footer>
+    请保持电脑唤醒并保留查票页。<span id="terms" hidden>仅限获 12306 许可使用。<a href="https://kyfw.12306.cn/otn/regist/rule" target="_blank" rel="noreferrer">服务条款 ↗</a></span>
+  </footer>
+</main>
+<dialog id="picker" aria-labelledby="picker-title">
+  <div class="row pick-head">
+    <button id="cancel-trains">取消</button>
+    <h2 id="picker-title">多选车次</h2>
+    <button id="clear-trains">清空</button>
+  </div>
+  <div class="pick-tools">
+    <div class="row"><b id="pick-route"></b><small id="pick-date"></small></div>
+    <input id="train-filter" type="search" placeholder="搜索车次或车站" aria-label="搜索车次或车站" autocomplete="off">
+    <div class="row pick-label"><span>按选择顺序优先，取消后可重选</span><b id="pick-count"></b></div>
+    <div id="picked"></div>
+  </div>
+  <div id="train-options" role="group" aria-label="官网查询结果"></div>
+  <div class="pick-end">
+    <p id="pick-status" role="status"></p>
+    <button id="apply-trains" class="primary">完成选择</button>
+  </div>
+</dialog>
+</body>
+</html>

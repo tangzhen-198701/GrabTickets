@@ -1,0 +1,13 @@
+{
+  "name": "grabtickets",
+  "version": "2.1.10",
+  "private": true,
+  "description": "候车笺浏览器扩展的本地回归测试",
+  "scripts": {
+    "test": "node test/worker-routes.cjs && node test/train-browser.js && node test/checkout-trip.js",
+    "test:setup": "playwright-core install chromium"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

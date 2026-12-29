@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+test-results/
+.env
+.env.*
+dist/
+*.zip
+*.crx
+*.pem
+Thumbs.db
+/候车笺-*/

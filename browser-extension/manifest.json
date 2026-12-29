@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "候车笺 · 12306 购票助手",
+  "description": "在插件中指定乘车人、车次和席别，经确认后使用普通查票页面查询并预订。待付款、登录失效或需要核验时发送提醒。",
+  "version": "2.1.10",
+  "minimum_chrome_version": "116",
+  "icons": { "128": "icon.png" },
+  "action": { "default_popup": "popup.html", "default_title": "候车笺", "default_icon": "icon.png" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "notifications", "alarms"],
+  "optional_host_permissions": ["https://www.pushplus.plus/*", "https://api.day.app/*"],
+  "content_scripts": [{
+    "matches": ["https://kyfw.12306.cn/otn/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; object-src 'none'; connect-src https://www.pushplus.plus https://api.day.app; base-uri 'none'; form-action 'none'"
+  }
+}

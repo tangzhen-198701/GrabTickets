@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>通知设置 · 候车笺</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body class="settings">
+<header><img src="mark.svg" width="34" alt=""><b>候车笺</b><a class="link" target="_blank" rel="noreferrer" href="https://kyfw.12306.cn/otn/leftTicket/init">打开 12306 查票页 ↗</a></header>
+<div class="cover"><h1>通知设置</h1><p>待付款、登录失效、需验证时提醒我</p></div>
+<main>
+  <section class="card">
+    <div class="row"><h2>手机推送</h2><span id="bound"></span></div>
+    <div class="tabs">
+      <button id="pushplus" aria-pressed="true">PushPlus 微信</button>
+      <button id="bark" aria-pressed="false">Bark · iPhone</button>
+    </div>
+    <p id="guide-pushplus">在 <a href="https://www.pushplus.plus/push1.html" target="_blank" rel="noreferrer">PushPlus 官网 ↗</a> 绑定微信并开启接收，建议使用单独的消息令牌。该服务要求实名认证，可能收费。<a href="https://www.pushplus.plus/doc/function/verify.html" target="_blank" rel="noreferrer">查看说明 ↗</a></p>
+    <p id="guide-bark" hidden>在 iPhone 上安装 <a href="https://bark.day.app/" target="_blank" rel="noreferrer">Bark ↗</a> 并允许通知。复制 App 首页 api.day.app/ 后的设备 Key，不要粘贴整个网址。</p>
+    <label id="label" for="key">PushPlus 消息令牌</label>
+    <input type="password" id="key" maxlength="100" autocomplete="off" spellcheck="false">
+    <small>密钥仅保存在本机扩展中。推送服务会收到密钥及固定状态文案，不含姓名、行程、订单号或登录信息。</small>
+    <div class="row buttons"><button class="primary" id="save">保存并绑定</button><button class="secondary" id="test">发送测试通知</button></div>
+    <p id="feedback" role="status"></p>
+    <button id="forget" class="link" hidden>解除绑定并清除本地密钥</button>
+  </section>
+  <section class="card">
+    <h2>设置购票任务</h2>
+    <ol>
+      <li>本人登录 12306，选好单程普通票、实际出发站、到达站及日期。确保官网筛选条件包括目标车次。</li>
+      <li>在查票页打开候车笺，输入已添加的成人乘车人姓名、车次，按优先顺序选择席别。</li>
+      <li>每次打开弹窗默认选择“试运行（不提交）”。勾选确认并启动后，最多查询一次。有票时进入预订页，选好乘车人和席别即停，不提交、不付款、不发手机通知。</li>
+      <li>如需真实购票，切换到“正式购票（会提交）”，核对信息并重新勾选同意再启动。匹配成功可能立即提交真实订单。</li>
+      <li>保持电脑唤醒及标签页打开。收到待付款提醒后，进入铁路 12306 App 的“订单”，核对未支付订单并按时付款。</li>
+    </ol>
+    <p>正式任务的查询间隔最短 1 秒，等待上一轮返回后再查，不并发。官网限流时立即停止自动查询，最长运行 24 小时。选择“仅接收当前页提醒”时，查票和提交均由你操作。</p>
+    <p>自动功能仅限获得 12306 许可的场景，请先阅读<a href="https://kyfw.12306.cn/otn/regist/rule" target="_blank" rel="noreferrer">服务条款 ↗</a>。</p>
+    <p>浏览器休眠、登录过期、网站改版或推送延迟都可能中断提醒，请以官网实际状态为准。付款及安全验证须本人完成。</p>
+  </section>
+</main>
+</body>
+</html>

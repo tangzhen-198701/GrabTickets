@@ -1,0 +1,126 @@
+:root { font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:#152f51; background:#f2f6fb; --blue:#145ee9; --muted:#566e8b }
+* { box-sizing:border-box }
+[hidden] {display:none!important}
+body,p,h1,h2 {margin:0}
+body,button,input {font:inherit}
+button,a {cursor:pointer; color:var(--blue); text-decoration:none}
+button {background:none; border:0; padding:0; border-radius:10px; font-weight:550; transition:background .15s,box-shadow .15s}
+button:disabled {cursor:default; opacity:.53}
+button:focus-visible,input:focus-visible,a:focus-visible {outline:3px solid #7cb5ff; outline-offset:2px}
+a:hover,.link:hover {text-decoration:underline}
+header,.row,.line,#route,.buttons,.tabs {display:flex; gap:10px; align-items:center}
+header {height:58px; padding:0 20px; background:#fff; font-size:18px; font-weight:650; gap:9px}
+header .link {font-size:13px; margin-left:auto}
+header span {font-size:18px; vertical-align:-1px}
+.cover {padding:18px 20px 36px; background:linear-gradient(90deg,#deefff 8%,#def2ffc9 40%,#def2ff00 67%),url('./hero.webp') 34% 55% /cover}
+h1 {font-size:23px; line-height:1.5; letter-spacing:.2px}
+h2 {font-size:18px}
+.cover p {font-size:12px; color:#38567a; margin-top:2px}
+main {padding:0 15px 15px; margin-top:-18px}
+.card {background:#fff; border-radius:15px; padding:17px 18px; box-shadow:0 5px 18px #234b840b}
+.card p,li {color:#455f7f; font-size:14px}
+small,footer {display:block; color:var(--muted); font-size:12px}
+#route {justify-content:space-between; margin-bottom:9px; overflow-wrap:anywhere}
+#trip {font-size:17px}
+#date {flex:none; font-variant-numeric:tabular-nums; background:#f0f6ff; color:#345d98; padding:2px 7px; border-radius:6px}
+.row,.line {justify-content:space-between}
+.line {border-top:1px solid #e0e9f3; margin-top:14px; padding-top:13px}
+.soft {font-size:13px; background:#edf4ff; padding:6px 12px}
+.soft:hover {background:#dceaff}
+.popup {width:416px; font-size:13px}
+.popup header {height:42px; padding:0 16px; font-size:17px}
+.popup .cover {padding:7px 16px 19px; background-position:34% 58%}
+.popup h1 {font-size:21px}
+.popup .cover p {margin:0; width:225px; color:#2e527a}
+.popup main {padding:0 12px 11px; margin-top:-12px}
+.popup .card {padding:10px 14px}
+.popup .line {margin-top:8px; padding-top:6px}
+.popup .line small {display:inline; margin-left:8px}
+.popup .soft {padding:4px 10px}
+#modes {margin:0; padding:3px}
+#modes button {height:28px; font-size:13px}
+#mode-preview[aria-pressed=true] {color:#08715b}
+#mode-auto[aria-pressed=true] {color:#a44113}
+#start.live {background:#b34216}
+#start.live:hover:not(:disabled) {background:#9d340c}
+.entry {display:flex; align-items:center; gap:9px; margin-top:7px}
+.entry b {width:43px}
+.entry label {width:43px}
+#choose-trains {height:34px;flex:none}
+#route-exceptions {font-size:12px;padding:4px 8px;margin:5px 0 0}
+.popup:has(#route-exceptions:not([hidden])) .cover {padding:4px 16px 16px}
+.popup:has(#route-exceptions:not([hidden])) #seats button {height:26px}
+.popup:has(#route-exceptions:not([hidden])) #agreement {font-size:12px;line-height:1.4;margin:6px 3px 0}
+.popup:has(#route-exceptions:not([hidden])) .line {margin-top:5px;padding-top:3px}
+body.popup:has(#picker[open]) {height:570px;overflow:hidden}
+#picker {color:inherit;background:#fff;border:0;margin:0;padding:0;width:416px;height:min(570px,100vh);max-height:none;max-width:100%;overflow:hidden}
+#picker[open] {display:flex;flex-direction:column}
+#picker::backdrop {background:#fff}
+.pick-head {padding:12px 16px;border-bottom:1px solid #dfebf6}
+.pick-head button {padding:3px 5px;font-weight:550}
+.pick-head h2 {font-size:16px}
+.pick-tools {padding:12px 16px 8px;background:#f3f7fd}
+.pick-tools b {font-size:15px}
+#train-filter {width:100%;background:white;border:1px solid #ccdbef;border-radius:9px;margin:10px 0 6px;padding:6px 10px}
+.pick-label,.pick-end p {color:#546b8b;font-size:12px}
+.pick-label b {color:#175bce;font-size:13px}
+#picked {display:flex;flex-wrap:wrap;gap:5px;max-height:86px;overflow:auto}
+#picked button {background:#e1edff;font-size:12px;color:#1254b0;padding:3px 7px;margin-top:3px;border-radius:6px}
+#train-options {flex:1;min-height:90px;overflow:auto;overscroll-behavior:contain;padding:4px 10px}
+#train-options p {text-align:center;color:#516788;padding:28px 8px}
+#train-options button {width:100%;display:grid;grid-template-columns:22px 56px 1fr auto;align-items:center;gap:2px 8px;color:inherit;text-align:left;font-weight:500;padding:10px;margin-bottom:3px;border:1px solid transparent}
+#train-options button:hover {background:#f3f7fc}
+#train-options [aria-pressed=true] {background:#eff6ff;border-color:#bcd8ff}
+#train-options strong {font-size:14px}
+.pick-rank {border-radius:6px;display:grid;place-items:center;width:20px;height:20px;border:1px solid #bdcde2;font-size:12px}
+[aria-pressed=true] .pick-rank {background:#1765eb;color:white;border-color:#1765eb}
+.station-flag {grid-column:3;font-size:12px;color:#a44d02}
+.pick-end {border-top:1px solid #dce6f3;padding:10px 16px 14px}
+.pick-end p {max-height:60px;overflow:auto}
+.entry input {min-width:0; flex:1; height:34px; color:#163451; padding:5px 10px; border:1px solid #d1ddeb; border-radius:8px; background:#fcfdff}
+.entry input::placeholder {color:#72849e}
+#trains {text-transform:uppercase}
+.seat-header {margin:8px 0 5px}
+#seats {display:grid; grid-template-columns:repeat(20,1fr); gap:5px}
+#seats button {grid-column:span 5; border:1px solid #dfE7f1; font-size:12px; height:29px; border-radius:7px; color:#435d7a}
+#seats button:nth-child(n+9) {grid-column:span 4}
+#seats button:hover {background:#f3f7fc; border-color:#a0bded}
+#seats button[aria-pressed=true] {background:#eaf3ff; color:#1456c3; border-color:#659cee}
+#seats button[aria-pressed=true]::before {content:attr(data-rank); display:inline-block; min-width:15px; height:15px; margin-right:3px; padding:0 2px; border-radius:5px; background:#185fe6; color:#fff; line-height:15px; font-size:10px; vertical-align:1px}
+#progress {padding:9px 12px; border-radius:10px; background:#f2f7fe; margin-top:10px}
+#clock {font-weight:600; color:#164fb0; font-variant-numeric:tabular-nums}
+#summary {overflow-wrap:anywhere; font-size:12px; color:#486583}
+#agreement {display:flex; align-items:start; gap:7px; font-size:13px; line-height:1.55; margin:10px 3px 0; cursor:pointer}
+.actions {display:flex; gap:8px}
+.actions button {flex:1; min-height:40px; font-size:14px}
+.popup footer {margin:8px 0 0; line-height:1.55; text-align:center}
+input[type=checkbox] {width:16px; height:16px; flex:none; margin:3px 0; accent-color:var(--blue)}
+.primary,.secondary {width:100%; min-height:43px; padding:6px 9px; font-size:15px; margin-top:10px}
+.primary {color:white; background:linear-gradient(110deg,#2478ff,#1056df)}
+.primary:hover:not(:disabled) {background:#1058e2; box-shadow:0 2px 10px #2364df27}
+.secondary {background:white; border:1px solid #c7daf5}
+.secondary:hover {background:#e9f2ff}
+footer {margin:12px 5px 0}
+#result,.card .caution,#feedback:not(:empty) {margin-top:11px; font-size:13px; background:#fff5e3; color:#915319; padding:8px 11px; border-radius:8px; overflow-wrap:anywhere}
+#result {background:#eef5fe; color:#325982}
+.settings {width:min(720px,100%); margin:24px auto}
+.settings header {border-radius:18px 18px 0 0; height:66px; padding:0 28px; font-size:20px}
+.settings .cover {padding:31px 29px 58px}
+.settings .cover p {font-size:14px}
+.settings h1 {font-size:30px}
+.settings main {margin-top:-33px; padding:0 20px}
+.settings .card {padding:25px 27px; margin-bottom:18px}
+.settings .card p,li {line-height:1.8}
+#bound {color:#24644e; font-size:13px}
+.tabs {background:#edf2f8; padding:4px; margin:18px 0 14px; border-radius:12px}
+.tabs button {flex:1; height:38px; color:#55708d}
+.tabs button[aria-pressed=true] {color:var(--blue); background:#fff; box-shadow:0 2px 8px #1f437a12}
+.settings label {display:block; font-weight:600; margin-top:16px}
+#key {width:100%; border:1px solid #d0ddec; border-radius:9px; padding:10px 12px; margin:7px 0; color:#192e4a}
+.settings small {font-size:13px}
+.buttons {margin-top:9px}
+#forget {margin-top:15px; font-size:13px}
+ol {padding-left:20px}
+li {padding-left:4px; margin:7px 0}
+li::marker {color:var(--blue); font-weight:600}
+@media(max-width:540px){.settings {margin:0}.settings .card {padding:20px}.settings .cover p {width:155px}.settings main {padding:0 12px}}
